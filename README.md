@@ -94,7 +94,7 @@ npm test
 
 To run the same suite against a real MongoDB: `TEST_MONGO_URI=mongodb://127.0.0.1:27017 npm test`.
 
-## Deploy (Render + MongoDB Atlas, both free)
+## Deploy (Render + MongoDB Atlas)
 
 1. Create a free MongoDB Atlas cluster, create a database user, and under Network Access allow `0.0.0.0/0`. Copy the connection string.
 2. Push this repo to GitHub, then create a Render **Web Service** from it (or use `render.yaml`).
@@ -102,9 +102,7 @@ To run the same suite against a real MongoDB: `TEST_MONGO_URI=mongodb://127.0.0.
    - Start command: `npm start`
    - Environment: `MONGODB_URI`, `JWT_SECRET`, `ADMIN_PASSWORD`, `LLM_API_KEY` (optional), `NODE_ENV=production`
 3. Open the Render URL and check `/api/health`.
-4. Render's free tier sleeps after 15 minutes without traffic. Add a free uptime monitor (for example UptimeRobot) that requests `/api/health` every 5 minutes so the live link stays up until 31 Jan.
 
-Vercel is not suitable for this app because it cannot hold WebSocket connections.
 
 ## Project structure
 
