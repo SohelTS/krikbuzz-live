@@ -1,6 +1,6 @@
 # Krikbuzz Live
 
-A real-time cricket match centre with AI, built for **India AI Open: Full Stack Developer (Build)**.
+A real-time cricket match centre with AI, built for **Full Stack Developer (Build)**.
 
 Fans open one screen and see every ball the moment it is bowled. If their network drops they catch up without missing a ball. They can predict each over, chat with other fans, and ask an AI about the match. The AI answers only from stored ball data.
 
