@@ -11,13 +11,13 @@ Fans open one screen and see every ball the moment it is bowled. If their networ
 
 | Requirement | What you get | Where in the code |
 |---|---|---|
-| **M1 Auth and roles** | Signup and login with bearer tokens. Roles `fan` and `admin` are checked on the server, and the role is read from the database on every request. Nobody can sign up as admin. | `server/middleware/auth.js`, `server/routes/auth.js` |
-| **M2 Live feed** | Every delivery is stored with an increasing `seq`. The scoreboard shows runs, wickets, overs (legal balls only) and run rate, and matches a recount of the balls. | `server/domain/engine.js`, `server/domain/scoring.js` |
-| **M3 Realtime** | A WebSocket hub pushes each ball to every connected fan. A reconnecting client sends its last `seq` and receives every missed ball in order before live ones. | `server/realtime/hub.js`, `client/src/useMatch.js` |
-| **M4 Predictions** | One pick per fan per over (0-5, 6-10, 11+). It locks when the over's first ball starts. Scoring: 10 exact, 3 neighbouring bucket. Live leaderboard. | `server/routes/predictions.js`, `server/domain/engine.js` |
-| **M5 Fan chat** | Realtime chat, limited to 5 messages per 10 seconds, with rule-based plus AI moderation. Abuse returns HTTP 422. | `server/routes/chat.js`, `server/ai/moderation.js` |
-| **M6 AI** | One commentary line for every ball, which never blocks the feed. "Ask the match" answers from stored data and refuses what the data cannot answer. | `server/ai/commentary.js`, `server/ai/ask.js` |
-| **M7 Product quality** | Mobile-first UI with loading, empty and error states, reconnect banner, keyboard-navigable tabs, labelled controls and screen-reader announcements for wickets, boundaries and overs. | `client/src` |
+| **1 Auth and roles** | Signup and login with bearer tokens. Roles `fan` and `admin` are checked on the server, and the role is read from the database on every request. Nobody can sign up as admin. | `server/middleware/auth.js`, `server/routes/auth.js` |
+| **2 Live feed** | Every delivery is stored with an increasing `seq`. The scoreboard shows runs, wickets, overs (legal balls only) and run rate, and matches a recount of the balls. | `server/domain/engine.js`, `server/domain/scoring.js` |
+| **3 Realtime** | A WebSocket hub pushes each ball to every connected fan. A reconnecting client sends its last `seq` and receives every missed ball in order before live ones. | `server/realtime/hub.js`, `client/src/useMatch.js` |
+| **4 Predictions** | One pick per fan per over (0-5, 6-10, 11+). It locks when the over's first ball starts. Scoring: 10 exact, 3 neighbouring bucket. Live leaderboard. | `server/routes/predictions.js`, `server/domain/engine.js` |
+| **5 Fan chat** | Realtime chat, limited to 5 messages per 10 seconds, with rule-based plus AI moderation. Abuse returns HTTP 422. | `server/routes/chat.js`, `server/ai/moderation.js` |
+| **6 AI** | One commentary line for every ball, which never blocks the feed. "Ask the match" answers from stored data and refuses what the data cannot answer. | `server/ai/commentary.js`, `server/ai/ask.js` |
+| **7 Product quality** | Mobile-first UI with loading, empty and error states, reconnect banner, keyboard-navigable tabs, labelled controls and screen-reader announcements for wickets, boundaries and overs. | `client/src` |
 | **G2 Innings summary** | Three highlights when an innings ends. | `server/ai/summary.js` |
 | **Bonus** | Installable PWA with an offline scorecard (last known score), and voice input for "Ask the match". | `client/public/sw.js`, `client/src/components/Ask.jsx` |
 
