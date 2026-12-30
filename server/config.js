@@ -33,9 +33,10 @@ export function loadConfig(env = process.env) {
     oversPerInnings: num(env.OVERS_PER_INNINGS, 10),
     autoplay: env.AUTOPLAY !== 'false',
     retainBalls: num(env.RETAIN_BALLS, 3000), // keeps the free database small on an always-live match
-    // Seeded admin so evaluators can test the admin-only endpoint
+
+    // Admin account is created at startup ONLY when ADMIN_PASSWORD is set. There is no default password.
     adminEmail: (env.ADMIN_EMAIL || 'admin@krikbuzz.live').toLowerCase(),
-    adminPassword: env.ADMIN_PASSWORD || 'Admin@12345',
+    adminPassword: env.ADMIN_PASSWORD || '',
     // Chat
     chatRateMax: num(env.CHAT_RATE_MAX, 5),
     chatRateWindowMs: num(env.CHAT_RATE_WINDOW_MS, 10_000),

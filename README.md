@@ -53,7 +53,8 @@ For development with hot reload, run `npm run dev` in one terminal and `npm run 
 |---|---|---|
 | `MONGODB_URI` | none | MongoDB connection string. Required in production. |
 | `JWT_SECRET` | random per boot | Signing key for login tokens. Set it in production. |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@krikbuzz.live` / `Admin@12345` | The seeded admin account. Change the password in production. |
+| `ADMIN_EMAIL` | `admin@krikbuzz.live` | Email of the admin account. |
+| `ADMIN_PASSWORD` | none | Password of the admin account. The admin is created at startup only if this is set. |
 | `LLM_PROVIDER` | `groq` | `groq`, `gemini` or `openrouter`. |
 | `LLM_API_KEY` | none | Without it, every AI feature uses its deterministic fallback. |
 | `LLM_MODEL`, `LLM_BASE_URL` | provider preset | Override the model or endpoint. |
@@ -82,7 +83,11 @@ Numbering: `over` is 1-based (over 1 is the first over). Ball labels use cricket
 
 ## Demo admin account (for reviewers)
 
-Email `admin@krikbuzz.live`, password `Admin@12345` (unless overridden by `ADMIN_PASSWORD`). Log in, open the **Live** tab and use the **Admin: simulate** panel.
+## Admin account
+
+The admin role can call the admin-only endpoint `POST /api/matches/:id/simulate`, which bowls balls and pauses or resumes autoplay. Fans get 403. Signup always creates a fan, and the role is checked on the server for every request.
+
+The admin account is created at startup from the `ADMIN_EMAIL` and `ADMIN_PASSWORD` environment variables. No password is stored in this repository, and without `ADMIN_PASSWORD` no admin exists. Credentials are shared privately on request.
 
 ## Tests
 

@@ -9,7 +9,7 @@ const silent = { log() {}, info() {}, warn() {}, error() {} };
 /** Starts a real server on a random port with an in-memory store. No LLM key: every AI feature uses its fallback. */
 export async function boot(env = {}, opts = {}) {
   const config = loadConfig({
-    PORT: '0', BALL_INTERVAL_MS: '300', OVERS_PER_INNINGS: '3', AUTOPLAY: 'false', JWT_SECRET: 'test-secret', ...env,
+    PORT: '0', BALL_INTERVAL_MS: '300', OVERS_PER_INNINGS: '3', AUTOPLAY: 'false', JWT_SECRET: 'test-secret', ADMIN_PASSWORD: 'test-only-admin-pass', ...env,
   });
   // In-memory by default. Set TEST_MONGO_URI to run the exact same suite against a real MongoDB.
   const store = process.env.TEST_MONGO_URI

@@ -45,8 +45,15 @@ export async function startServer(config, { store, rng, log = console, listen = 
     engines.set(match.id, engine);
   }
 
-  // Seed the admin account (so evaluators can test the admin-only endpoint)
-  if (!(await store.findUserByEmail(config.adminEmail))) {
+  // // Seed the admin account (so evaluators can test the admin-only endpoint)
+  // if (!(await store.findUserByEmail(config.adminEmail))) {
+  //   await store.createUser({ email: config.adminEmail, name: 'Admin', passwordHash: await hashPassword(config.adminPassword), role: 'admin' });
+  // }
+
+    // Seed the admin account from ADMIN_EMAIL / ADMIN_PASSWORD. Without a password no admin exists (fans only).
+  if (!config.adminPassword) {
+    log.warn?.('[admin] ADMIN_PASSWORD is not set - no admin account will be created');
+  } else if (!(await store.findUserByEmail(config.adminEmail))) {
     await store.createUser({ email: config.adminEmail, name: 'Admin', passwordHash: await hashPassword(config.adminPassword), role: 'admin' });
   }
 
