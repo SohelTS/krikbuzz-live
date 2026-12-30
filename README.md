@@ -4,7 +4,7 @@ A real-time cricket match centre with AI, built for **Full Stack Development**.
 
 Fans open one screen and see every ball the moment it is bowled. If their network drops they catch up without missing a ball. They can predict each over, chat with other fans, and ask an AI about the match. The AI answers only from stored ball data.
 
-- <!-- - **Live link:** `<paste your deployed URL here>` -->
+- **Live link:** `<https://krikbuzz-live-6sa6.onrender.com>` 
 - **Architecture and decisions:** see [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ## What it does
